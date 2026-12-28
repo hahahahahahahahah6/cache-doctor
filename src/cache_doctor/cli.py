@@ -79,7 +79,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="command", required=True)
 
     a = sub.add_parser("analyze", help="Analyze a cache event log (JSONL).")
-    a.add_argument("log", help="Path to the JSONL cache log.")
+    a.add_argument("log", help="Path to the cache log (or - for stdin).")
     a.add_argument("--json", action="store_true",
                    help="Emit metrics as JSON instead of a text report.")
     a.add_argument("--state", default=None, metavar="PATH",
@@ -87,8 +87,9 @@ def build_parser() -> argparse.ArgumentParser:
     a.set_defaults(func=_cmd_analyze)
 
     s = sub.add_parser("suggest", help="Show optimization suggestions.")
-    s.add_argument("--log", default=None, help="Path to the JSONL cache log.")
-    s.add_argument("--state", default=None,
+    source = s.add_mutually_exclusive_group()
+    source.add_argument("--log", default=None, help="Path to the cache log (or - for stdin).")
+    source.add_argument("--state", default=None,
                    help="Path to a metrics JSON saved by `analyze --state`.")
     s.add_argument("--json", action="store_true",
                    help="Emit suggestions as JSON.")
