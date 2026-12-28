@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cache-doctor"
-version = "0.1.0"
+version = "0.2.0"
 description = "Semantic-cache health diagnostics: hit rate, expiry, and cache-pollution analysis for LLM response caches"
 readme = "README.md"
 requires-python = ">=3.9"
