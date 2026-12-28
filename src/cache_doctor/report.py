@@ -15,6 +15,13 @@ def _pct(frac: float | None) -> str:
 
 
 def render_metrics(m: dict) -> str:
+    defaults = {key: 0 for key in ("total", "hits", "misses", "hit_rate",
+                "borderline_hits", "borderline_share", "wrong_hits", "near_misses",
+                "near_miss_share", "expired_misses", "expired_miss_share",
+                "stale_hits", "stale_share", "frag_groups", "frag_requests")}
+    defaults.update({"threshold": 0.9, "avg_sim_hit": None, "p10_sim_hit": None, "avg_sim_miss": None})
+    defaults.update(m)
+    m = defaults
     lines = [
         "cache-doctor  health report",
         "=" * 44,
