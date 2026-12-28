@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from .analyze import _number
+
 SEVERITY_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3, "info": 4}
 
 
@@ -12,6 +14,17 @@ def _mk(severity: str, code: str, title: str, detail: str, action: str) -> dict:
 
 def suggest(metrics: dict) -> list[dict]:
     """Return prioritized suggestions, most severe first."""
+    def clean(key, value):
+        number = _number(value)
+        if number is None:
+            return 0.9 if key == "threshold" else 0
+        if key in {"total", "hits", "misses", "wrong_hits", "borderline_hits",
+                   "near_misses", "expired_misses", "frag_groups",
+                   "frag_requests", "stale_hits"} and number.is_integer():
+            return int(number)
+        return number
+
+    metrics = {key: clean(key, value) for key, value in metrics.items()}
     out: list[dict] = []
     total = metrics.get("total", 0) or 0
     hits = metrics.get("hits", 0) or 0
