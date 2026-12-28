@@ -105,7 +105,7 @@ class TestMetrics(unittest.TestCase):
         self.assertEqual(m["hit_rate"], 0.0)
 
     def test_norm_prompt(self):
-        self.assertEqual(norm_prompt("  What IS  AI? "), "what is ai?")
+        self.assertEqual(norm_prompt("  What IS  AI? "), "what is ai")
 
 
 class TestSuggest(unittest.TestCase):
